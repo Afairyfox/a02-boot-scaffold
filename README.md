@@ -75,15 +75,7 @@ curl "http://localhost:8083/demo/hello?name=A02"
 
 Swagger：<http://localhost:8083/swagger-ui.html>
 
-`a02-admin` / `a02-portal` 需要 MySQL、Redis；敏感配置全部走环境变量，见各模块 `application*.yml`，不要提交真实密钥。
-
-构建校验：
-
-```bash
-mvn -B -ntp clean verify
-```
-
-## 问候接口
+**问候接口**
 
 `GET /demo/hello` 默认返回 `data.message` 为 `Hello, A02`。传入 `?name=Worker` 时，`data` 示例如下。
 
@@ -95,23 +87,13 @@ mvn -B -ntp clean verify
 
 HTTP 响应结构保持不变。直接调用 `DemoController.hello` 的 Java 代码需要将 `ApiResponse<Map<String, Object>>` 更新为 `ApiResponse<DemoController.HelloVO>`，改用 `getData().message()` 和 `getData().time()` 读取字段。
 
-## 批量参数校验
+`a02-admin` / `a02-portal` 需要 MySQL、Redis；敏感配置全部走环境变量，见各模块 `application*.yml`，不要提交真实密钥。
 
-在请求 DTO 中，可把 core 提供的校验注解放到集合元素、Map 键或值上。例如：
+构建校验：
 
-```java
-class BatchRequest {
-    @NotEmpty
-    List<@NotBlank @Mobile String> mobiles;
-
-    Map<String, @Flag({"0", "1"}) Integer> flags;
-}
+```bash
+mvn -B -ntp clean verify
 ```
-
-这里的 `@Mobile`、`@Flag` 来自 `com.a02.boot.framework.core.validation`。
-在控制器中用 `@Valid @RequestBody BatchRequest request` 触发校验。
-`@NotEmpty` 要求列表非空，`@NotBlank` 要求每项非空白，`@Mobile` 检查每一项的格式。
-校验失败时，Jakarta Validation 的违规路径中包含对应的列表下标或 Map 键。
 
 ## License
 
