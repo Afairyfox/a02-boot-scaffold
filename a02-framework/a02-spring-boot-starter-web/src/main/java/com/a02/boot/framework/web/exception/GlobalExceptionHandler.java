@@ -93,7 +93,7 @@ public class GlobalExceptionHandler {
 
     private static String validationMessage(BindingResult result, String fallback) {
         // 类型转换失败时，Spring 默认消息可能包含 Java 类型和输入原文。只选校验文案，缺省沿用各自的提示。
-        Stream<FieldError> fieldErrors = result.getFieldErrors().stream()
+        var fieldErrors = result.getFieldErrors().stream()
                 .filter(error -> !error.isBindingFailure());
         return Stream.concat(fieldErrors, result.getGlobalErrors().stream())
                 .map(ObjectError::getDefaultMessage)
